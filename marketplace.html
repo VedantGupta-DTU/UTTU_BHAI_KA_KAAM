@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nyra — Marketplace</title>
+<meta name="description" content="Source products at factory prices from verified manufacturers across India — every listing shows MOQ, lead time and a direct line to the factory floor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('nyra-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script>
+<style>
+/* Shared Nyra design language (matches index.html) + marketplace specifics. */
+:root {
+  --backdrop: #e9e9ee; --panel: #ffffff; --panel-2: #f7f7f8; --panel-3: #f1f1f3;
+  --ink: #16130f; --ink-2: #56565d; --ink-3: #8b8b92;
+  --line: rgba(20, 18, 15, 0.09); --line-2: rgba(20, 18, 15, 0.16);
+  --yellow: #ffc935; --yellow-deep: #f0b40a; --yellow-soft: #fff2ca; --yellow-ring: rgba(255, 201, 53, 0.45);
+  --dark: #16130f; --green: #1fae74;
+  --shadow-sm: 0 2px 6px rgba(20, 18, 15, 0.06); --shadow-md: 0 14px 30px -14px rgba(20, 18, 15, 0.20); --shadow-lg: 0 30px 60px -24px rgba(20, 18, 15, 0.28);
+  --r-sm: 12px; --r-md: 18px; --r-lg: 26px; --r-xl: 34px; --r-pill: 999px;
+  --edge: clamp(18px, 4vw, 56px); --font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --panel-glass: rgba(255, 255, 255, 0.72);
+}
+:root[data-theme="dark"] {
+  --backdrop: #0b0b0d; --panel: #161619; --panel-2: #1d1d21; --panel-3: #232329;
+  --ink: #f4f3ef; --ink-2: #b6b6bd; --ink-3: #84848c;
+  --line: rgba(255,255,255,0.10); --line-2: rgba(255,255,255,0.18);
+  --yellow-soft: rgba(255,201,53,0.14); --panel-glass: rgba(22,22,25,0.72);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.4); --shadow-md: 0 16px 34px -14px rgba(0,0,0,0.6); --shadow-lg: 0 30px 60px -24px rgba(0,0,0,0.7);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: var(--backdrop); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+:focus-visible { outline: 3px solid var(--yellow-ring); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--yellow); color: #16130f; }
+
+.shell { max-width: 1340px; margin: clamp(10px, 2vw, 22px) auto; background: var(--panel); border-radius: var(--r-xl); box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+.wrap { padding-inline: var(--edge); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font: inherit; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; padding: 14px 24px; border-radius: var(--r-pill); border: 1.5px solid transparent; cursor: pointer; white-space: nowrap; transition: transform .25s cubic-bezier(.2,.7,.2,1), background .2s, box-shadow .25s, color .2s, border-color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; }
+.btn-yellow { background: var(--yellow); color: #16130f; box-shadow: 0 10px 22px -10px var(--yellow-deep); }
+.btn-yellow:hover { background: var(--yellow-deep); }
+.btn-dark { background: var(--dark); color: #fff; }
+:root[data-theme="dark"] .btn-dark { background: #f4f3ef; color: #16130f; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.btn-ghost:hover { background: var(--panel-3); }
+.btn-sm { padding: 10px 18px; font-size: 14px; }
+
+.nav { position: sticky; top: 12px; z-index: 60; margin: 12px var(--edge) 0; display: flex; align-items: center; gap: 18px; padding: 10px 12px 10px 18px; background: var(--panel-glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: var(--r-pill); box-shadow: var(--shadow-sm); }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; margin-right: auto; }
+.brand .mark { width: 34px; height: 34px; border-radius: 11px; flex: none; display: grid; place-items: center; background: var(--yellow); color: #16130f; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.brand .mark svg { width: 20px; height: 20px; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a { padding: 9px 14px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 600; color: var(--ink-2); transition: background .2s, color .2s; }
+.nav-links a:hover { color: var(--ink); background: var(--panel-3); }
+.nav-links a.active { color: #16130f; background: var(--yellow); }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; cursor: pointer; background: var(--panel); color: var(--ink); border: 1.5px solid var(--line-2); transition: background .2s, transform .2s, border-color .2s; }
+.icon-btn:hover { transform: translateY(-2px); border-color: var(--yellow); }
+.icon-btn svg { width: 19px; height: 19px; }
+.sun { display: none; } .moon { display: block; }
+:root[data-theme="dark"] .sun { display: block; } :root[data-theme="dark"] .moon { display: none; }
+.nav-toggle { display: none; }
+
+/* page header + toolbar */
+.phead { padding: clamp(40px, 6vw, 74px) 0 8px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.kicker::before { content: ""; width: 22px; height: 8px; border-radius: var(--r-pill); background: var(--yellow); }
+.phead h1 { font-size: clamp(34px, 5.4vw, 60px); letter-spacing: -0.04em; }
+.phead p { margin-top: 14px; color: var(--ink-2); max-width: 56ch; font-size: 17px; font-weight: 500; }
+.toolbar { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+.search { flex: 1; min-width: 260px; display: flex; align-items: center; gap: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px 6px 4px 20px; }
+.search svg { width: 20px; height: 20px; color: var(--ink-3); flex: none; }
+.search input { flex: 1; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); outline: none; padding: 13px 0; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+.chip { padding: 9px 16px; border-radius: var(--r-pill); border: 1.5px solid var(--line-2); font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; background: var(--panel); transition: background .2s, color .2s, border-color .2s; }
+.chip:hover { border-color: var(--yellow); }
+.chip.on { background: var(--yellow); border-color: var(--yellow); color: #16130f; }
+.count { margin: 26px 0 0; font-size: 14px; color: var(--ink-3); font-weight: 600; }
+
+/* product grid */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 24px); padding: 20px 0 clamp(56px, 8vw, 96px); }
+.pcard { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.pcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--line-2); }
+.pcard .ph { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+.pcard .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.pcard:hover .ph img { transform: scale(1.06); }
+.pcard .fav { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #16130f; display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm); transition: background .2s, transform .2s; }
+.pcard .fav:hover { background: var(--yellow); transform: scale(1.08); }
+.pcard .fav svg { width: 17px; height: 17px; }
+.pcard .vbadge { position: absolute; top: 12px; left: 12px; background: var(--panel); color: var(--ink); font-size: 11.5px; font-weight: 800; padding: 6px 11px; border-radius: var(--r-pill); box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 5px; }
+.pcard .vbadge b { color: var(--green); }
+.pcard .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+.pcard h3 { font-size: 18px; letter-spacing: -0.03em; }
+.mfrline { font-size: 13px; color: var(--ink-3); font-weight: 600; display: flex; align-items: center; gap: 5px; margin-top: -4px; }
+.mfrline svg { width: 13px; height: 13px; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.price { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
+.price small { font-weight: 600; font-size: 12px; color: var(--ink-3); }
+.moq { font-size: 12px; color: var(--ink-2); font-weight: 700; background: var(--panel-3); padding: 5px 11px; border-radius: var(--r-pill); white-space: nowrap; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: var(--r-pill); }
+.tag-v { background: var(--yellow-soft); color: var(--yellow-deep); }
+:root[data-theme="dark"] .tag-v { color: var(--yellow); }
+.tag-o { border: 1.5px solid var(--line-2); color: var(--ink-2); }
+.act { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+.act .btn { flex: 1; }
+
+/* footer */
+.footer { border-top: 1px solid var(--line); }
+.footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 30px; color: var(--ink-3); font-size: 14px; font-weight: 500; }
+.footer a { color: var(--ink); font-weight: 700; }
+.footer a:hover { color: var(--yellow-deep); }
+
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+@media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) {
+  .nav-links { display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+  .nav.open .nav-links { display: flex; }
+  .nav-toggle { display: grid; }
+}
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav" id="nav">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13.5 12 3l8 10.5-8 7.5-8-7.5Z" fill="currentColor"/><path d="M12 3v18" stroke="#ffc935" stroke-width="1.4"/></svg></span>
+      Nyra
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#opps">Start a business</a>
+      <a href="marketplace.html" class="active">Marketplace</a>
+      <a href="index.html#mfrs">Manufacturers</a>
+      <a href="index.html#community">Community</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#pricing">Pricing</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="index.html#pricing" class="btn btn-dark btn-sm">Get started</a>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="phead">
+      <span class="kicker">The marketplace</span>
+      <h1>Products, at factory prices.</h1>
+      <p>Every listing carries its MOQ, its verified manufacturer, and a direct line to the factory floor. No middlemen in the margin.</p>
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" placeholder="Search products, manufacturers, materials…" aria-label="Search products" />
+        </label>
+        <button type="button" class="btn btn-yellow">Search</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filters">
+        <span class="chip on">All</span>
+        <span class="chip">Packaging</span>
+        <span class="chip">Textiles</span>
+        <span class="chip">Food</span>
+        <span class="chip">Cosmetics</span>
+        <span class="chip">Safety</span>
+        <span class="chip">Verified only</span>
+      </div>
+      <p class="count">Showing 8 of 12,400 products</p>
+    </header>
+
+    <main class="grid">
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=70" alt="Industrial work gloves" loading="lazy" /></div>
+        <div class="body">
+          <h3>Heavy-Duty Gloves</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sharma Polymers · Ludhiana</div>
+          <div class="price-row"><span class="price">₹280 <small>/ pair</small></span><span class="moq">MOQ 100</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">1 yr+</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=70" alt="Corrugated boxes" loading="lazy" /></div>
+        <div class="body">
+          <h3>3-Ply Corrugated Box</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kova Packaging · Noida</div>
+          <div class="price-row"><span class="price">₹12 <small>/ unit</small></span><span class="moq">MOQ 500</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">3 yr+</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=600&q=70" alt="Warehouse storage bins" loading="lazy" /></div>
+        <div class="body">
+          <h3>Polymer Storage Bin</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sharma Polymers · Ludhiana</div>
+          <div class="price-row"><span class="price">₹85 <small>/ unit</small></span><span class="moq">MOQ 200</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">1 yr+</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=600&q=70" alt="Cotton fabric rolls" loading="lazy" /></div>
+        <div class="body">
+          <h3>Cotton Round-Neck Tee</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Meridian Textiles · Tiruppur</div>
+          <div class="price-row"><span class="price">₹95 <small>/ unit</small></span><span class="moq">MOQ 300</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">2 yr+</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=70" alt="PET water bottles" loading="lazy" /></div>
+        <div class="body">
+          <h3>500 ml PET Bottle</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Aqua Mould Works · Rajkot</div>
+          <div class="price-row"><span class="price">₹4.20 <small>/ unit</small></span><span class="moq">MOQ 1,000</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">4 yr+</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=70" alt="Whole spices" loading="lazy" /></div>
+        <div class="body">
+          <h3>Turmeric Powder, Bulk</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Nashik Agro Mills · Nashik</div>
+          <div class="price-row"><span class="price">₹160 <small>/ kg</small></span><span class="moq">MOQ 50 kg</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">FSSAI</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=70" alt="Cosmetic pump bottles" loading="lazy" /></div>
+        <div class="body">
+          <h3>Airless Pump Bottle</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Kova Packaging · Noida</div>
+          <div class="price-row"><span class="price">₹22 <small>/ unit</small></span><span class="moq">MOQ 500</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">3 yr+</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+
+      <article class="pcard" data-reveal>
+        <div class="ph"><span class="vbadge"><b>✓</b> Verified</span><button class="fav" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></button><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=70" alt="Safety goggles" loading="lazy" /></div>
+        <div class="body">
+          <h3>Safety Goggles, EN 166</h3>
+          <div class="mfrline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Deccan Safety Co. · Pune</div>
+          <div class="price-row"><span class="price">₹64 <small>/ unit</small></span><span class="moq">MOQ 100</span></div>
+          <div class="tags"><span class="tag tag-v">✓ Verified</span><span class="tag tag-o">CE</span></div>
+          <div class="act"><button class="btn btn-ghost btn-sm" type="button">Chat</button><button class="btn btn-dark btn-sm" type="button">Inquiry</button></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Nyra. Built for founders.</span>
+      <a href="index.html">← Back to home</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('nyra-theme', next); } catch (e) {}
+  });
+  var nav = document.getElementById('nav');
+  var toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // filter chips (single-select demo)
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+      c.classList.add('on');
+    });
+  });
+
+  var items = document.querySelectorAll('[data-reveal]');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
